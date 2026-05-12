@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PieXpress — Fresh Pies in Lagos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FDF6EC;
+    --warm-white: #FFFCF7;
+    --rust: #C4451A;
+    --rust-dark: #9B3413;
+    --rust-light: #F0A07A;
+    --gold: #D4960A;
+    --gold-light: #F5D176;
+    --charcoal: #1E1810;
+    --brown: #5C3A1E;
+    --muted: #8C6A52;
+    --border: rgba(92, 58, 30, 0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(253, 246, 236, 0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em;
+    color: var(--rust);
+  }
+  .nav-logo span { color: var(--charcoal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+    color: var(--brown); text-decoration: none; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rust); }
+  .nav-cta {
+    background: var(--rust); color: white;
+    padding: 0.55rem 1.4rem; border-radius: 2rem;
+    font-size: 0.85rem; font-weight: 600; text-decoration: none;
+    letter-spacing: 0.02em; transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--rust-dark); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 7rem 3rem 4rem;
+    background: var(--cream);
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; right: -80px; top: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212,150,10,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; left: 30%; bottom: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(196,69,26,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(212,150,10,0.12); color: var(--gold);
+    padding: 0.4rem 1rem; border-radius: 2rem;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .hero-badge::before { content: '★'; font-size: 0.75rem; }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 900; line-height: 1.0; letter-spacing: -0.03em;
+    color: var(--charcoal); margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--rust);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--muted); line-height: 1.7;
+    max-width: 420px; margin-bottom: 2.5rem; font-weight: 300;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; align-items: center; }
+  .btn-primary {
+    background: var(--rust); color: white;
+    padding: 0.9rem 2rem; border-radius: 3rem;
+    font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(196,69,26,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--rust-dark); transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(196,69,26,0.35);
+  }
+  .btn-outline {
+    color: var(--charcoal); padding: 0.9rem 2rem; border-radius: 3rem;
+    font-size: 0.95rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid rgba(30,24,16,0.25);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--rust); color: var(--rust); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--rust); line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; font-weight: 400; }
+
+  /* Hero pie visual */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pie-showcase {
+    position: relative; width: 440px; height: 440px;
+  }
+  .pie-main {
+    width: 340px; height: 340px;
+    background: linear-gradient(135deg, #8B4513 0%, #C4651A 40%, #E8814A 100%);
+    border-radius: 50%; position: absolute; top: 50px; left: 50px;
+    box-shadow: 0 30px 80px rgba(139,69,19,0.4);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .pie-main-inner {
+    width: 260px; height: 260px; border-radius: 50%;
+    background: linear-gradient(135deg, #6B2F0A 0%, #9B4515 50%, #C45A20 100%);
+    position: relative;
+  }
+  .pie-crust-line {
+    position: absolute; top: 50%; left: 50%; width: 100%; height: 3px;
+    background: rgba(255,255,255,0.15); transform-origin: left center;
+  }
+  .pie-crust-line:nth-child(1) { transform: translateY(-50%) rotate(0deg); }
+  .pie-crust-line:nth-child(2) { transform: translateY(-50%) rotate(60deg); }
+  .pie-crust-line:nth-child(3) { transform: translateY(-50%) rotate(120deg); }
+  .pie-shine {
+    position: absolute; top: 20px; left: 30px;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.25) 0%, transparent 70%);
+  }
+
+  /* Floating tags */
+  .float-tag {
+    position: absolute;
+    background: white; border-radius: 1.2rem;
+    padding: 0.6rem 1rem; font-size: 0.82rem; font-weight: 600;
+    box-shadow: 0 8px 30px rgba(30,24,16,0.12);
+    display: flex; align-items: center; gap: 0.5rem;
+    animation: float 3s ease-in-out infinite;
+    color: var(--charcoal);
+  }
+  .float-tag .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .float-tag:nth-child(2) { top: 20px; right: 20px; animation-delay: 0s; }
+  .float-tag:nth-child(3) { bottom: 80px; left: 0; animation-delay: 1s; }
+  .float-tag:nth-child(4) { top: 140px; left: -10px; animation-delay: 1.8s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-strip {
+    background: var(--rust); color: white;
+    padding: 0.9rem 0; overflow: hidden;
+  }
+  .marquee-inner {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.88rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0 2.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .marquee-item::after { content: '✦'; opacity: 0.6; }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--charcoal); color: white;
+    padding: 5rem 3rem;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .about-strip h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700; line-height: 1.15; letter-spacing: -0.02em;
+    color: white;
+  }
+  .about-strip h2 em { color: var(--rust-light); font-style: italic; }
+  .about-text { color: rgba(255,255,255,0.6); line-height: 1.8; font-size: 1.05rem; font-weight: 300; }
+  .about-rating {
+    margin-top: 2rem;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.07); padding: 0.7rem 1.2rem;
+    border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .rating-stars { color: var(--gold-light); font-size: 1rem; letter-spacing: 2px; }
+  .rating-text { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+  .rating-num { font-size: 1.2rem; font-weight: 700; color: white; }
+
+  /* ── MENU ── */
+  .menu-section {
+    padding: 6rem 3rem;
+    background: var(--warm-white);
+  }
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--rust); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700;
+    color: var(--charcoal); letter-spacing: -0.02em;
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-bottom: 3rem;
+  }
+
+  .menu-card {
+    background: white; border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .menu-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(30,24,16,0.12);
+  }
+  .menu-card.featured {
+    grid-column: span 1; background: var(--rust);
+  }
+
+  .card-visual {
+    height: 180px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-visual.amber { background: linear-gradient(135deg, #8B4513, #C4651A); }
+  .card-visual.gold { background: linear-gradient(135deg, #7A5200, #C48A00); }
+  .card-visual.dark { background: linear-gradient(135deg, #2A1A0A, #5C3A1E); }
+
+  .pie-icon {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    box-shadow: inset 0 -4px 12px rgba(0,0,0,0.2);
+  }
+
+  .card-body { padding: 1.5rem; }
+  .card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem;
+  }
+  .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .card-footer { display: flex; align-items: center; justify-content: space-between; }
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; font-weight: 700; color: var(--rust);
+  }
+  .menu-card.featured .card-name,
+  .menu-card.featured .card-price { color: white; }
+  .menu-card.featured .card-desc { color: rgba(255,255,255,0.65); }
+  .menu-card.featured .card-price { color: var(--gold-light); }
+
+  .add-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--rust); color: white; border: none;
+    font-size: 1.4rem; cursor: pointer; display: flex;
+    align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .add-btn:hover { background: var(--rust-dark); transform: scale(1.1); }
+  .menu-card.featured .add-btn { background: white; color: var(--rust); }
+
+  /* Drinks row */
+  .drinks-section {
+    padding: 0 3rem 6rem;
+    background: var(--warm-white);
+  }
+  .drinks-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem;
+  }
+  .drink-card {
+    background: var(--cream); border-radius: 1.2rem;
+    padding: 1.25rem; text-align: center;
+    border: 1px solid var(--border);
+    transition: transform 0.2s;
+  }
+  .drink-card:hover { transform: translateY(-3px); }
+  .drink-emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+  .drink-name { font-size: 0.88rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.2rem; }
+  .drink-price { font-size: 0.82rem; color: var(--rust); font-weight: 600; }
+
+  /* ── HOW IT WORKS ── */
+  .how-section {
+    background: var(--cream); padding: 6rem 3rem;
+  }
+  .steps-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+    margin-top: 3rem; position: relative;
+  }
+  .steps-grid::before {
+    content: '';
+    position: absolute; top: 40px; left: 10%; right: 10%; height: 1px;
+    background: var(--border); z-index: 0;
+  }
+  .step-card {
+    text-align: center; position: relative; z-index: 1;
+  }
+  .step-num {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: white; border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.2rem; font-size: 1.5rem;
+    box-shadow: 0 4px 20px rgba(30,24,16,0.06);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .step-card:hover .step-num { background: var(--rust); border-color: var(--rust); }
+  .step-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── ORDER BANNER ── */
+  .order-banner {
+    background: linear-gradient(135deg, var(--rust) 0%, #7A2A0A 100%);
+    padding: 5rem 3rem; text-align: center; position: relative; overflow: hidden;
+  }
+  .order-banner::before {
+    content: '🥧'; font-size: 15rem; position: absolute;
+    top: -2rem; left: -2rem; opacity: 0.06; line-height: 1;
+  }
+  .order-banner::after {
+    content: '🥧'; font-size: 15rem; position: absolute;
+    bottom: -2rem; right: -2rem; opacity: 0.06; line-height: 1;
+  }
+  .order-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900;
+    color: white; margin-bottom: 1rem; line-height: 1.1;
+    position: relative;
+  }
+  .order-banner p {
+    color: rgba(255,255,255,0.75); font-size: 1.1rem;
+    margin-bottom: 2rem; position: relative;
+  }
+  .order-btns { display: flex; gap: 1rem; justify-content: center; position: relative; }
+  .btn-white {
+    background: white; color: var(--rust);
+    padding: 0.9rem 2rem; border-radius: 3rem;
+    font-size: 0.95rem; font-weight: 700; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+  .btn-ghost-white {
+    color: white; padding: 0.9rem 2rem; border-radius: 3rem;
+    font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.4);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.5);
+    padding: 3rem; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900; color: var(--rust-light);
+  }
+  .footer-tagline { font-size: 0.82rem; margin-top: 0.25rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+  .footer-links a:hover { color: white; }
+  .footer-copy { font-size: 0.78rem; }
+
+  /* scrolled nav */
+  nav.scrolled { box-shadow: 0 2px 20px rgba(30,24,16,0.08); }
+
+  /* ── MOBILE HAMBURGER ── */
+  .hamburger {
+    display: none; flex-direction: column; gap: 5px;
+    cursor: pointer; background: none; border: none; padding: 4px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--charcoal); border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 99;
+    background: rgba(253,246,236,0.97); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column; padding: 1.5rem 1.5rem 2rem;
+    gap: 1.25rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 1.1rem; font-weight: 500; color: var(--charcoal);
+    text-decoration: none; padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-menu a:last-child { border-bottom: none; }
+  .mobile-menu .mobile-cta {
+    background: var(--rust); color: white; text-align: center;
+    padding: 0.9rem; border-radius: 2rem; font-weight: 600;
+    border-bottom: none; margin-top: 0.5rem;
+  }
+
+  /* ── RESPONSIVE BREAKPOINTS ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 6rem 1.5rem 3rem;
+      text-align: center;
+      gap: 2.5rem;
+    }
+    .hero::before, .hero::after { display: none; }
+    .hero-sub { margin: 0 auto 2rem; }
+    .hero-actions { justify-content: center; flex-wrap: wrap; }
+    .hero-stats { justify-content: center; gap: 1.5rem; }
+
+    .hero-visual { order: -1; }
+    .pie-showcase { width: 280px; height: 280px; margin: 0 auto; }
+    .pie-main { width: 220px; height: 220px; top: 30px; left: 30px; }
+    .pie-main-inner { width: 160px; height: 160px; }
+    .float-tag { font-size: 0.72rem; padding: 0.4rem 0.7rem; }
+    .float-tag:nth-child(2) { top: 5px; right: 5px; }
+    .float-tag:nth-child(3) { bottom: 40px; left: -5px; }
+    .float-tag:nth-child(4) { top: 80px; left: -15px; }
+
+    .about-strip {
+      grid-template-columns: 1fr;
+      gap: 2rem; padding: 3.5rem 1.5rem;
+    }
+
+    .menu-section { padding: 4rem 1.5rem; }
+    .menu-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+
+    .drinks-section { padding: 0 1.5rem 4rem; }
+    .drinks-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .drinks-grid .drink-card:last-child { grid-column: span 2; max-width: 200px; margin: 0 auto; width: 100%; }
+
+    .how-section { padding: 4rem 1.5rem; }
+    .steps-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .steps-grid::before { display: none; }
+
+    .order-banner { padding: 4rem 1.5rem; }
+    .order-banner::before, .order-banner::after { font-size: 8rem; }
+    .order-btns { flex-direction: column; align-items: center; gap: 0.75rem; }
+    .btn-white, .btn-ghost-white { width: 100%; max-width: 280px; text-align: center; }
+
+    footer {
+      flex-direction: column; gap: 1.5rem; padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2.6rem; }
+    .hero-stats { flex-wrap: wrap; gap: 1rem; }
+    .stat-item { min-width: 80px; }
+
+    .hero-visual { display: none; }
+
+    .steps-grid { grid-template-columns: 1fr; }
+
+    .drinks-grid { grid-template-columns: repeat(2, 1fr); }
+    .drinks-grid .drink-card:last-child { grid-column: auto; max-width: none; }
+
+    .about-strip h2 { font-size: 1.8rem; }
+
+    .marquee-item { font-size: 0.78rem; padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Pie<span>Xpress</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#order">Order</a></li>
+  </ul>
+  <a class="nav-cta" href="https://glovoapp.com/en/ng/lagos/stores/pie-xpress-los" target="_blank">Order on Glovo</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#how" onclick="closeMobile()">How it works</a>
+  <a href="#order" onclick="closeMobile()">Order</a>
+  <a class="mobile-cta" href="https://glovoapp.com/en/ng/lagos/stores/pie-xpress-los" target="_blank">Order on Glovo ↗</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">Lagos's Freshest Pies</div>
+    <h1>Baked with<br><em>love,</em><br>delivered<br>fast.</h1>
+    <p class="hero-sub">Handcrafted fresh pies made daily in Lagos. Pick your combo, choose your drink, and we'll bring the joy straight to your door.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="https://glovoapp.com/en/ng/lagos/stores/pie-xpress-los" target="_blank">Order Now on Glovo</a>
+      <a class="btn-outline" href="#menu">See the Menu</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">96%</div>
+        <div class="stat-label">Customer satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Fresh daily</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₦399</div>
+        <div class="stat-label">Delivery fee</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="pie-showcase">
+      <!-- Float tags -->
+      <div class="float-tag"><div class="dot" style="background:#C4451A;"></div>Fresh Baked Daily</div>
+      <div class="float-tag"><div class="dot" style="background:#D4960A;"></div>96% Rating ★</div>
+      <div class="float-tag"><div class="dot" style="background:#2E8B57;"></div>Delivered in Lagos</div>
+
+      <!-- Main pie visual -->
+      <div class="pie-main">
+        <div class="pie-main-inner">
+          <div class="pie-crust-line"></div>
+          <div class="pie-crust-line"></div>
+          <div class="pie-crust-line"></div>
+          <div class="pie-shine"></div>
+        </div>
+      </div>
+
+      <!-- Decorative elements -->
+      <svg width="440" height="440" viewBox="0 0 440 440" style="position:absolute;top:0;left:0;pointer-events:none;">
+        <circle cx="220" cy="220" r="195" fill="none" stroke="rgba(196,69,26,0.1)" stroke-width="1" stroke-dasharray="8 12"/>
+        <circle cx="220" cy="220" r="215" fill="none" stroke="rgba(212,150,10,0.08)" stroke-width="1" stroke-dasharray="4 20"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner">
+    <span class="marquee-item">Fresh Pies</span>
+    <span class="marquee-item">Lagos Delivery</span>
+    <span class="marquee-item">Baked Daily</span>
+    <span class="marquee-item">Combo Deals</span>
+    <span class="marquee-item">96% Rated</span>
+    <span class="marquee-item">Order on Glovo</span>
+    <span class="marquee-item">Fresh Pies</span>
+    <span class="marquee-item">Lagos Delivery</span>
+    <span class="marquee-item">Baked Daily</span>
+    <span class="marquee-item">Combo Deals</span>
+    <span class="marquee-item">96% Rated</span>
+    <span class="marquee-item">Order on Glovo</span>
+  </div>
+</div>
+
+<!-- ABOUT STRIP -->
+<div class="about-strip">
+  <div>
+    <h2>Not just a pie.<br><em>An experience.</em></h2>
+    <div class="about-rating">
+      <div class="rating-num">96%</div>
+      <div>
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-text">Recommended by customers</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="about-text">PieXpress brings you handcrafted, oven-fresh pies right across Lagos. We believe every pie should be made with care, baked until golden, and delivered to you while it's still warm. Pick your perfect combo — from 2 to 6 pies — pair it with your favourite drink, and let us handle the rest.</p>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header">
+    <div class="section-eyebrow">Our Menu</div>
+    <h2 class="section-title">Fresh Pie Combos</h2>
+  </div>
+
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="card-visual amber">
+        <div class="pie-icon">🥧</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">2 Pie Combo</div>
+        <p class="card-desc">Choose any 2 of our fresh pies plus a drink of your choice. Perfect for a quick, satisfying bite.</p>
+        <div class="card-footer">
+          <div class="card-price">₦2,050</div>
+          <button class="add-btn" onclick="orderNow()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card featured">
+      <div class="card-visual" style="background: linear-gradient(135deg, rgba(0,0,0,0.2), rgba(0,0,0,0.05));">
+        <div class="pie-icon" style="font-size:3rem;">🥧🥧🥧🥧</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">4 Pie Combo ⭐</div>
+        <p class="card-desc">Our most popular! Any 4 fresh pies with a drink. Great for sharing or a proper meal.</p>
+        <div class="card-footer">
+          <div class="card-price">₦4,150</div>
+          <button class="add-btn" onclick="orderNow()">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <div class="card-visual dark">
+        <div class="pie-icon" style="font-size:3rem; background: rgba(255,255,255,0.1);">🥧</div>
+      </div>
+      <div class="card-body">
+        <div class="card-name">6 Pie Combo</div>
+        <p class="card-desc">The full feast — any 6 pies with choice of drink(s). Made for big appetites and sharing tables.</p>
+        <div class="card-footer">
+          <div class="card-price">₦6,200</div>
+          <button class="add-btn" onclick="orderNow()">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKS -->
+<section class="drinks-section">
+  <div class="section-header">
+    <div class="section-eyebrow">Drinks</div>
+    <h2 class="section-title">Perfect Pairings</h2>
+  </div>
+  <div class="drinks-grid">
+    <div class="drink-card">
+      <div class="drink-emoji">🥤</div>
+      <div class="drink-name">Coca-Cola (35cl)</div>
+      <div class="drink-price">₦550</div>
+    </div>
+    <div class="drink-card">
+      <div class="drink-emoji">🟡</div>
+      <div class="drink-name">Fanta Orange (35cl)</div>
+      <div class="drink-price">₦550</div>
+    </div>
+    <div class="drink-card">
+      <div class="drink-emoji">🫧</div>
+      <div class="drink-name">Sprite (35cl)</div>
+      <div class="drink-price">₦550</div>
+    </div>
+    <div class="drink-card">
+      <div class="drink-emoji">💧</div>
+      <div class="drink-name">Mineral Water (750ml)</div>
+      <div class="drink-price">₦500</div>
+    </div>
+    <div class="drink-card">
+      <div class="drink-emoji">☕</div>
+      <div class="drink-name">3-in-1 Coffee</div>
+      <div class="drink-price">₦480</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-header">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">From oven to your door</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">🛒</div>
+      <div class="step-title">Browse the Menu</div>
+      <p class="step-desc">Open the Glovo app or website and find PieXpress in Lagos.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">🥧</div>
+      <div class="step-title">Pick Your Combo</div>
+      <p class="step-desc">Choose 2, 4, or 6 pies. Add your favourite drink to complete the order.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">💳</div>
+      <div class="step-title">Checkout</div>
+      <p class="step-desc">Pay securely through Glovo. Your order goes straight to our kitchen.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">🚴</div>
+      <div class="step-title">Fast Delivery</div>
+      <p class="step-desc">A courier brings your fresh pies hot to your door across Lagos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="order-banner" id="order">
+  <h2>Ready for your next<br>favourite meal?</h2>
+  <p>Order fresh pies on Glovo — Lagos delivery available now.</p>
+  <div class="order-btns">
+    <a class="btn-white" href="https://glovoapp.com/en/ng/lagos/stores/pie-xpress-los" target="_blank">Order on Glovo ↗</a>
+    <a class="btn-ghost-white" href="tel:+234">Call Us</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">PieXpress</div>
+    <div class="footer-tagline">Fresh pies, delivered fast across Lagos.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#menu">Menu</a>
+    <a href="#how">How it works</a>
+    <a href="https://glovoapp.com/en/ng/lagos/stores/pie-xpress-los" target="_blank">Order on Glovo</a>
+  </div>
+  <div class="footer-copy">© 2025 PieXpress Lagos</div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  function orderNow() {
+    window.open('https://glovoapp.com/en/ng/lagos/stores/pie-xpress-los', '_blank');
+  }
+</script>
+</body>
+</html>
